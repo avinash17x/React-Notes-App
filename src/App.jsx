@@ -16,6 +16,13 @@ const App = () => {
     setDetail('')
   }
 
+  const deleteNote = (idx) => {
+    const copyTask = [...task];
+
+    copyTask.splice(idx, 1)
+
+    setTask(copyTask)
+  }
 
   return (
     <div id='main' className='bg-black min-h-screen text-white flex flex-wrap justify-center relative'>
@@ -55,7 +62,9 @@ const App = () => {
               </div>
               
               <div>
-                <button className='py-3 px-10 rounded-2xl bg-red-600 text-black mb-7 border-2 active:scale-95 font-bold cursor-pointer'>Delete</button>
+                <button onClick={()=>{
+                  deleteNote(idx)
+                }} className='py-3 px-10 rounded-2xl bg-red-600 text-black mb-7 border-2 active:scale-95 font-bold cursor-pointer'>Delete</button>
               </div>
               
             </div>
